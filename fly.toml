@@ -1,30 +1,23 @@
-[app]
-name = "telegram-price-bot"
-primary_region = "gru"
+# fly.toml app configuration file generated for app-morning-wave-9477 on 2026-04-19T19:16:14Z
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
 
-[mounts]
-source = "bot_data"
-dest = "/data"
+app = 'app-morning-wave-9477'
+primary_region = 'iad'
 
-[processes]
-app = "python main.py"
+[build]
 
-[env]
-DATABASE_PATH = "/data/bot_database.db"
-
-[deploy]
-release_command = "echo 'No release command needed for this bot'"
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
 
 [[vm]]
-memory = "256mb"
-cpu_kind = "shared"
-cpus = 1
-
-[experimental]
-auto_rollback = true
-
-# Configurações para manter o bot sempre ativo e sem serviço HTTP exposto
-# Bots de Telegram em modo polling não precisam de portas HTTP abertas.
-# auto_stop_machines e auto_start_machines devem ser false para evitar que o bot seja desligado.
-# min_machines_running = 1 garante que sempre haverá uma instância rodando.
-# Não há seção [http_service] pois o bot não expõe uma API HTTP.
+  memory = '1gb'
+  cpu_kind = 'shared'
+  cpus = 1
+  memory_mb = 256
