@@ -1,9 +1,9 @@
-# fly.toml app configuration file generated for app-morning-wave-9477 on 2026-04-19T19:16:14Z
+# fly.toml app configuration file generated for telegram-hqx1ra on 2026-04-19T19:22:33Z
 #
 # See https://fly.io/docs/reference/configuration/ for information about how to use this file.
 #
 
-app = 'app-morning-wave-9477'
+app = 'telegram-hqx1ra'
 primary_region = 'iad'
 
 [build]
@@ -20,4 +20,4 @@ primary_region = 'iad'
   memory = '1gb'
   cpu_kind = 'shared'
   cpus = 1
-  memory_mb = 256
+  memory_mb = 1024
